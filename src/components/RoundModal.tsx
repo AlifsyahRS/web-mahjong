@@ -1,11 +1,12 @@
 import React from 'react';
+import type { ClientGameState } from '../game/multiplayerTypes';
 import { windToLabel } from '../game/tiles';
-import type { GameState } from '../game/types';
 import { MahjongTile } from './MahjongTile';
 
 interface RoundModalProps {
-  state: GameState;
+  state: ClientGameState;
   showLabels: boolean;
+  canControlRound: boolean;
   onNextRound: () => void;
   onNewMatch: () => void;
 }
@@ -13,6 +14,7 @@ interface RoundModalProps {
 export const RoundModal: React.FC<RoundModalProps> = ({
   state,
   showLabels,
+  canControlRound,
   onNextRound,
   onNewMatch,
 }) => {
@@ -116,12 +118,20 @@ export const RoundModal: React.FC<RoundModalProps> = ({
         </div>
 
         <div className="modal-actions">
-          <button type="button" className="btn btn--secondary" onClick={onNewMatch}>
-            Reset Match
-          </button>
-          <button type="button" className="btn btn--primary" onClick={onNextRound}>
-            Next Round →
-          </button>
+          {canControlRound ? (
+            <>
+              <button type="button" className="btn btn--secondary" onClick={onNewMatch}>
+                Reset Match
+              </button>
+              <button type="button" className="btn btn--primary" onClick={onNextRound}>
+                Next Round →
+              </button>
+            </>
+          ) : (
+            <span className="waiting-host-text">
+              Waiting for host to start the next round...
+            </span>
+          )}
         </div>
       </div>
     </div>
